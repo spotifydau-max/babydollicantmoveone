@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bao-Dai Auto</title>
+    <style>
+         
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 350px;
+      height: 460px;
+      box-sizing: border-box;
+      overflow: auto;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 18px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #666;
+    }
+    input {
+      width: calc(100% - 22px);
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    input:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    }
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+    }
+    button {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #fff;
+      background-color: #007bff;
+      cursor: pointer;
+      margin-right: 10px; /* Khoảng cách giữa các nút */
+    }
+	
+	  /* Kiểu chung cho các nút */
+    .button {
+      display: inline-block;
+      padding: 1px 7px;
+      margin: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background-color: #007bff;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    
+    button:last-child {
+      margin-right: 0;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      display: none;
+      margin-top: 10px;
+    }
+    #result h2 {
+      color: #333;
+      font-size: 16px;
+    }
+    #result p {
+      margin: 5px 0;
+      color: #555;
+      font-size: 14px;
+    }
+    #result span {
+      font-weight: bold;
+      color: #333;
+    }
+	
+	  /* Hiệu ứng khi hover */
+    .button:hover {
+      background-color: #0056b3;
+      transform: scale(1.05);
+    }
+
+    /* Hiệu ứng khi nhấn */
+    .button:active {
+      transform: scale(0.95);
+    }
+
+    /* Tùy chỉnh màu sắc cho từng nút */
+    .button.new88 {
+      background-color: #28a745;
+    }
+
+    .button.new88:hover {
+      background-color: #218838;
+    }
+
+    .button.mb66 {
+      background-color: #ffc107;
+      color: #333;
+    }
+
+    .button.mb66:hover {
+      background-color: #e0a800;
+    }
+
+    .button.f8bet {
+      background-color: #17a2b8;
+    }
+
+    .button.f8bet:hover {
+      background-color: #138496;
+    }
+	.button.789bet {
+      background-color: #ffc107;
+    }
+
+    .button.789bet:hover {
+      background-color: #e0a800;
+    }
+	
+	 .icon {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 20px;
+      height: 20px;
+      background-color: red; /* Màu nền cho icon */
+      border-radius: 50%;
+      animation: blink 1s infinite;
+    }
+	
+	/* Style cho select */
+#linkSelect {
+  width: 200px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  font-size: 16px;
+}
+
+/* Style cho button */
+#goButton {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  background-color: #28a745;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Thay đổi màu sắc cho button khi hover */
+#goButton:hover {
+  background-color: #218838;
+}
+ /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar {
+        width: 3px; /* Độ rộng của scrollbar */
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #ffffff; /* Màu nền của track */
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #ff2c00; /* Màu của thumb */
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #d60000; /* Màu khi hover */
+    }
+	
+	.input-container {
+    display: flex;
+    justify-content: space-between; /* Tách biệt các phần tử */
+    align-items: baseline; /* Căn giữa theo chiều dọc */
+	flex-direction: row;
+}
+
+label {
+    margin-right: 10px; /* Khoảng cách giữa label và input */
+}
+
+input {
+    flex: 1; /* Để input chiếm hết không gian còn lại */
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px; /* Khoảng cách giữa input và button */
+}
+
+.button-container {
+    display: flex; /* Để các nút nằm ngang */
+    gap: 10px; /* Khoảng cách giữa các nút */
+}
+
+button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #ff2c00; /* Màu nền nút */
+    color: #fff; /* Màu chữ nút */
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e02900; /* Màu nền khi hover */
+}
+
+  
+        #saveData {
+            background: #28a745;
+            color: white;
+        }
+        #fillForm, #fillFormMB66, #addPassword, #fillFormBank, #goLinkPass {
+            background: #007bff;
+            color: white;
+        }
+         pre { white-space: pre-wrap; word-wrap: break-word; background: #00daff; padding: 10px; }
+		 
+		 
+		  #resetKey {
+            background-color: red;
+        }
+
+        #resetKey:hover {
+            background-color: darkred;
+        }
+
+        #mainContent {
+            display: none;
+        }
+		</style> 
+         <style>
+        
+        .content {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            margin: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+
+
+<div class="container" id="keyContainer" style="display:none;">
+
+    <h2>Nhập Key (Key : domiking)</h2>
+    <div class="key-container">
+	
+	
+        <input type="text" id="keyInput" placeholder="Nhập key..." value="domiking">
+        <div class="error-message" id="errorText">Key không hợp lệ. Vui lòng liên hệ tele @domitron!</div>
+        <button id="pasteKeyButton">Key Free</button><button id="goButton">Mở khóa</button>
+        <button id="resetKey">Reset Key</button>
+    </div>
+</div>
+
+<div class="container" id="mainContent" style="display:block;">
+<center>
+</center>
+ <button id="btn1">BAO-DAI</button>
+    <button id="btn2">TIỆN ÍCH</button>
+    <button id="btn3">TẠO DATA</button>
+   
+    <div id="tab1">
+    <textarea id="dataInput" placeholder="HọTên|STK|TênBank|Chinhánh|Username|Pass|Pass Rút|SÐT|gmail|Ngày sinh  ---Liên Hệ mua excel tele @domitron---" rows="3" style="height: 52px; width: 303px;"></textarea>
+   
+<div class="button-group"> <button id="pasteButton">Dán</button>
+    <button id="saveData">Lưu Dữ Liệu</button><button id="toggleButton">Hiện/Ẩn</button>
+</div>
+<!-- Thêm phần tử này vào vị trí mong muốn trong HTML của bạn -->
+<div id="notification" style="display: none; padding: 10px; background-color: #4CAF50; color: white; margin-top: 10px;">
+    Dữ liệu đã được lưu!
+</div>
+
+
+
+     
+    <pre id="displayData" style="display:none;">Đây là dữ liệu cần hiển thị hoặc ẩn.</pre>
+	
+	<div id="content" style="display: block;"><center><b><h3>Cần làm : hãy cài đặt phím tắt  <button id="openShortcutsBtn">+Nút_Shortcut+</button></br>Tiếp theo : Chọn "Kiểu Giao Diện" nhà cái</h3>
+</b></center></div></br>
+    <center><button id="btnA">Kiểu Hi88</button>
+    <button id="btnB">JunV1+F168</button></center>
+   
+	
+	
+    <div id="contentA" style="display: none;">
+    <!-- Hàng 1: các nút chức năng -->
+    <div class="button-group" style="justify-content: center;">
+        <button id="fillForm">Nhập_Data (Ctrl_Shift_A)</button>
+        <button id="addPassword">Pass_Rút (Ctrl_shift_S)</button>
+        <button id="fillFormBank">STK_City (Ctrl_Shift_D)</button>
+    </div>
+    <!-- Hàng 2: các nút giải captcha -->
+    <div class="button-group" style="justify-content: center;">
+        <button id="btnGiaiHi88" style="background:#28a745;">Giải Hi88</button>
+        <button id="btnGiaiJunV1" style="background:#17a2b8;">Giải JunV1</button>
+        <button id="btnGiai78Win" style="background:#ffc107; color:#000;">Giải 78Win</button>
+        <button id="btnGiaiQQ88" style="background:#dc3545;">Giải QQ88</button>
+    </div>
+</div>
+	<center><button id="goLinkNap">Link_Nạp</button>
+	<button id="goLinkPass">Link_Pass</button>
+	<button id="goLinkBank">Link_Bank</button></center>
+    </div>
+    
+    <div id="contentB" style="display: none;">
+         <div class="button-group">
+	    <button id="fillFormMB66">Nhập_Data (Ctrl_Shift_Z)</button>
+    </div>
+    </div>
+	
+	
+	
+   
+</div>
+    <div id="tab2" style="display:none;"><center><b><div id="ip-display"class">Đang check IP...</div>
+	<a href="" class="button" target="_blank">Kho CheckIP</a></br>
+	Tên web : <a id="domainLink" href="#" target="_blank">Loading...</a></b></br>
+	 <!-- Các nút liên kết -->
+   <button id="openShortcutsBtn2">+Nút_Shortcut+</button>
+    <div id="content1"></div></center>
+	
+	</div>
+    <div id="tab3" style="display:none;">
+	
+	  <input type="text" id="fullName" placeholder="Họ và tên"><br>
+  <input type="text" id="accountNumber" placeholder="Số tài khoản"><br>
+  <input type="text" id="bankName" placeholder="Tên ngân hàng"><br>
+  <textarea id="resultdata" placeholder="HọTên|STK|TênBank|Chinhánh|Username|Pass|Pass Rút|SÐT|gmail|Ngày sinh  ---Liên Hệ mua excel tele @dumembeo---" rows="3" style="height: 52px; width: 303px;"></textarea>
+ 	<!-- THÔNG BÁO -->
+<div id="saveStatus" style="margin-top: 10px; color: green;"></div>
+<div id="teleStatus" style="margin-top: 10px; color: green;"></div> <button id="generate">Tạo dữ liệu</button>
+  <button id="save">Lưu</button>
+  <div><b>Nên dùng Excel để tốt hơn . Tạo data chỉ là phương án nhanh , liên hệ để setup bot tele @dumembeo</b></div>
+
+	<a href="" target="_blank">
+   </div>
+
+
+    <script src="popup.js"></script>
+    <script src="popup2.js"></script></div>
+	
+	
+
+</body>
+</html>
+
